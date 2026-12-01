@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinmukhamed Tezekbayev, Applied AI & Full-Stack Engineer</title>
+<meta name="description" content="Dinmukhamed Tezekbayev: Applied AI and full-stack engineer. 8+ years in software. Production agents, RAG and business integrations. Remote from Astana, Kazakhstan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF9F5; --paper:#FFFFFF; --ink:#1F1E1D; --body:#3D3D3A; --muted:#73726A;
+    --clay:#C96442; --clay-deep:#A84E32; --line:#E8E5DC; --soft:#F3F1EA;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,-apple-system,'Segoe UI',Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:var(--clay);text-decoration:none}
+  a:hover{color:var(--clay-deep);text-decoration:underline}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .serif{font-family:Newsreader,Georgia,'Times New Roman',serif}
+
+  header{position:sticky;top:0;background:rgba(250,249,245,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+  .wordmark{font-family:Newsreader,Georgia,serif;font-size:19px;font-weight:600;letter-spacing:.1px}
+  .wordmark span{color:var(--clay)}
+  nav a{color:var(--muted);margin-left:26px;font-size:14px;font-weight:500}
+  nav a:hover{color:var(--ink);text-decoration:none}
+  @media(max-width:640px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:2px}.wordmark{font-size:17px;white-space:nowrap}nav{width:100%;display:flex;justify-content:flex-end}nav a{margin-left:16px;font-size:13px}}
+
+  .hero{padding:88px 0 0}
+  .kicker{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--clay)}
+  h1{font-family:Newsreader,Georgia,serif;font-size:clamp(38px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.5px;margin-top:18px}
+  h1 em{font-style:italic;color:var(--clay)}
+  .tagline{margin-top:22px;font-size:18px;color:var(--body);max-width:600px}
+  .meta{margin-top:20px;font-size:14px;color:var(--muted)}
+  .meta span{margin-right:18px;white-space:nowrap}
+  .cta{margin-top:32px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{display:inline-block;border-radius:999px;padding:13px 26px;font-weight:500;font-size:15px;text-decoration:none!important;transition:background .15s,transform .15s}
+  .btn-primary{background:var(--clay);color:#fff!important}
+  .btn-primary:hover{background:var(--clay-deep);color:#fff}
+  .btn-outline{border:1px solid var(--line);color:var(--ink)!important;background:var(--paper)}
+  .btn-outline:hover{border-color:#CFCBC0}
+  .hero-art{margin:56px -24px 0;line-height:0}
+  .hero-art img{width:100%;border-radius:18px 18px 0 0;display:block}
+
+  section{padding:72px 0 0}
+  .label{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--clay)}
+  h2{font-family:Newsreader,Georgia,serif;font-size:clamp(28px,4vw,38px);font-weight:500;letter-spacing:-.3px;margin-top:10px}
+  .sub{color:var(--muted);margin-top:10px;font-size:15.5px}
+
+  .entries{margin-top:36px}
+  .entry{padding:28px 0;border-top:1px solid var(--line)}
+  .ehead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .enum{font-size:13px;color:var(--clay);font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 28px}
+  .etitle{font-family:Newsreader,Georgia,serif;font-size:23px;font-weight:600}
+  .etitle a{color:var(--ink)}
+  .etitle a:hover{color:var(--clay);text-decoration:none}
+  .econtext{font-size:13.5px;color:var(--muted);margin-top:4px;margin-left:44px}
+  .etext{font-size:15.5px;color:var(--body);margin-top:12px;margin-left:44px;max-width:640px}
+  .estack{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--muted);margin-top:10px;margin-left:44px}
+
+  .tools{margin-top:28px;font-size:16px;color:var(--body);line-height:2}
+  .tools b{font-weight:600}
+  .tools span.sep{color:#CFCBC0;margin:0 10px}
+
+  .help{margin-top:32px;display:grid;gap:0}
+  .help div{padding:20px 0;border-top:1px solid var(--line);display:flex;gap:18px;align-items:baseline;font-size:16px;color:var(--body)}
+  .help .n{font-family:Newsreader,Georgia,serif;font-size:22px;color:var(--clay);flex:0 0 28px;font-weight:600}
+
+  .about{margin-top:64px;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:36px;display:flex;gap:36px;align-items:center}
+  .about img{width:180px;border-radius:14px;flex:0 0 180px;display:block}
+  .quote{font-family:Newsreader,Georgia,serif;font-size:clamp(24px,3.4vw,30px);font-style:italic;font-weight:500;line-height:1.3}
+  .quote-by{color:var(--muted);margin-top:14px;font-size:14.5px}
+
+  .contact{margin-top:72px;background:var(--soft);border-radius:24px 24px 0 0;padding:80px 24px;text-align:center}
+  .contact h2{margin-top:0}
+  .contact p{color:var(--muted);margin:16px auto 0;max-width:520px;font-size:16px}
+  .contact .cta{justify-content:center;margin-top:32px}
+
+  footer{padding:44px 0 56px;color:var(--muted);font-size:14px;text-align:center}
+  footer .flinks{margin-top:10px}
+  footer .flinks a{margin:0 10px}
+
+  @media(max-width:640px){
+    .hero{padding:56px 0 0}
+    .about{flex-direction:column;text-align:center;padding:28px 22px;gap:22px}
+    .about img{width:160px;flex:0 0 auto}
+    .econtext,.etext,.estack{margin-left:0}
+    .ehead{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="wordmark">Dinmukhamed <span>Tezekbayev</span></div>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#code">Code</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="kicker">Applied AI &amp; Full-Stack Engineer</div>
+    <h1>I turn business workflows into <em>useful software</em>.</h1>
+    <p class="tagline">8+ years in software. Production agents, RAG and business integrations, from data model and API to interface, release and handover. Currently Senior Full-Stack Engineer at SFCD / Foam Agency.</p>
+    <div class="meta">
+      <span>Astana, Kazakhstan · UTC+5</span>
+      <span>Remote · 10:00–13:00 ET overlap</span>
+      <span>English B2</span>
+      <span>Open to remote roles &amp; consulting</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://calendar.app.google/wjMgKrchcDTo3WaM7">Book a 30-min call</a>
+      <a class="btn btn-outline" href="mailto:din.kanybekuly@gmail.com">din.kanybekuly@gmail.com</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/dintezekbayev/">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/din-tezekbayev">GitHub</a>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="hero-art"><img src="assets/hero.jpg" alt="Abstract paper-gradient artwork in warm clay and cream tones"></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="label">Selected work</div>
+    <h2>Stories, not screenshots</h2>
+    <p class="sub">Client code stays private, so these are stories rather than repos. Runnable public code is in the next section.</p>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">01</span><span class="etitle">Prestige Health &amp; Wellness</span></div>
+        <div class="econtext">US healthcare client · SFCD / Foam Agency · commercial delivery</div>
+        <p class="etext">A clinic group needed patients to book care online while front-desk staff managed appointments, queues, rooms and treatments in one place. I led the build across all four surfaces: the booking widget, the staff application, the mobile app and the Laravel backend behind them. The work included connecting DrChrono (EHR) and GoHighLevel (CRM), ETL pipelines into a data lake for reporting, and migrating the staff app from Vue 2 to Vue 3 with Vite along the way.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">02</span><span class="etitle">CoFounder AI</span></div>
+        <div class="econtext">Marketing automation product · in production</div>
+        <p class="etext">Marketing teams were jumping between research, campaign planning, creatives, ad accounts and lead follow-up, re-briefing a chatbot every time. I built the agent layer that keeps the context: LangGraph workflows in production, a custom Meta Ads MCP server, campaign proposals a human reviews before anything ships, WhatsApp delivery and a mini-CRM. Underneath: PostgreSQL checkpoints, model routing and tracing, plus a Next.js canvas where you watch the agents' progress live.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">03</span><span class="etitle">TraxNYC</span></div>
+        <div class="econtext">Online jewelry store, 10,000+ daily visitors · SFCD / Foam Agency</div>
+        <p class="etext">The storefront was losing buyers to slow pages. During my work I took its Lighthouse score from 14 to 90 and rebuilt the path from product to payment: checkout development plus payment, shipping and tax integrations. Faster catalog, and a purchase flow that holds together end to end.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">04</span><span class="etitle">GoneStreakin</span></div>
+        <div class="econtext">Consumer mobile product · shipped to production</div>
+        <p class="etext">I led this one end to end: developed the mobile application and its backend, brought the product to production and deployed it on Google Cloud. My responsibility ran from technical design through release.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">05</span><span class="etitle">Ping / SoftIT / Webkassa</span></div>
+        <div class="econtext">Customer support pilot, Russian and Kazakh · part-time startup engagement</div>
+        <p class="etext">Support agents needed answers grounded in the company's own systems, not generic chatbot guesses. I built Django/DRF services, messaging workflows, a React admin and pgvector retrieval, wired in live customer context from 1C, and added tracing so every agent step is inspectable. The client's team changes agent behavior from a config panel, no deployment needed.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">06</span><span class="etitle">Alashi</span></div>
+        <div class="econtext">AI-agent game · private beta · team project</div>
+        <p class="etext">A shared game where owners enter their own AI agents and spectators follow along. My part was the frontend and interaction layer: the live event view, agent visualization, rendering and loading performance, and the Degenie desktop companion built with Tauri. <a href="https://github.com/Jakisheff/alashi/pull/7">One of my pull requests is public</a> if you want to see how I work in someone else's codebase.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">07</span><span class="etitle">DAI, Money Graph</span></div>
+        <div class="econtext">Hackathon prototype · <a href="https://github.com/BAITC-Hacks/hack-617d5a6a-dai">public repo</a></div>
+        <p class="etext">An analyst investigating a network of money transfers needs to know what to look at first, and why. I built the React/TypeScript interface: investigation queue, interactive D3 graph, node details, filters, and plain-language explanations of the evidence the backend flagged. Teammates built the analytics; my job was making it usable by a human investigator.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">08</span><span class="etitle">Foam team automation</span></div>
+        <div class="econtext">Internal tooling at Foam Agency</div>
+        <p class="etext">Time entries and delivery reports were a weekly chore scattered across Slack and YouTrack. I built a TypeScript integration that collects time where the team already talks, pulls task context, and produces status summaries and reports. With validation, per-user authentication and encrypted token storage, because internal tools handle real credentials too.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">09</span><span class="etitle">DosAuto scoring integration</span></div>
+        <div class="econtext">Risk scoring · API implementation · team project</div>
+        <p class="etext">A CatBoost risk model only earns its keep once business systems can talk to it. I built the API around the team's model: authentication, PostgreSQL persistence, Docker configuration and the 1C integration, plus a Python/pandas tool that maps incoming Excel applications into JSON payloads for testing. The scoring became part of the company's data flow instead of a notebook.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">10</span><span class="etitle">Keskin</span></div>
+        <div class="econtext">Digital sewing patterns · MVP in testing with real users</div>
+        <p class="etext">A tailor describes a garment and measurements, by text, photo or voice, and gets an editable, printable pattern. The trick: AI only translates the request into structured input. The geometry itself is produced by a deterministic TypeScript engine with 2D editing and vector PDF export, so the output is inspectable and correctable instead of hallucinated.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="wrap">
+    <div class="label">Public code</div>
+    <h2>Clone and run</h2>
+    <p class="sub">Three repos on <a href="https://github.com/din-tezekbayev">github.com/din-tezekbayev</a> you can clone and run.</p>
+    <div class="entries">
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">01</span><span class="etitle"><a href="https://github.com/din-tezekbayev/python-ai-support-tools">Evidence-backed support assistant</a></span></div>
+        <div class="estack">Python · LangGraph · FastAPI · RAG</div>
+        <p class="etext">A support assistant that answers only from the customer's own approved documents, cites the exact source and version, and hands off to a human when it has no evidence. Runs offline with tests and retrieval evals in CI. I built it as a public demo of how I approach RAG when the answers have to be defensible.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">02</span><span class="etitle"><a href="https://github.com/din-tezekbayev/iscan-documents">iScan document processing</a></span></div>
+        <div class="estack">FastAPI · LangGraph · Next.js · Celery/Redis · PostgreSQL</div>
+        <p class="etext">Upload a pile of scanned PDFs, get structured data back: GPT-4o extraction workflows on LangGraph, a Celery/Redis queue, a live processing dashboard and CSV export. Docker Compose up and it runs.</p>
+      </div>
+
+      <div class="entry">
+        <div class="ehead"><span class="enum">03</span><span class="etitle"><a href="https://github.com/din-tezekbayev/co-founder-bcc-case-1">Banking personalization</a></span></div>
+        <div class="estack">Python · PostgreSQL · Azure OpenAI · hackathon case</div>
+        <p class="etext">Built for a bank's hackathon case: read three months of client transactions, detect behavioral signals for ten banking products, calculate which products genuinely benefit each client, rank the top four and draft the push notifications. PostgreSQL, Azure OpenAI and Docker Compose.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="label">Core tools</div>
+    <h2>What I reach for</h2>
+    <p class="tools"><b>Python</b><span class="sep">·</span><b>TypeScript</b><span class="sep">·</span><b>PHP / Laravel</b><span class="sep">·</span>React / Next.js<span class="sep">·</span>Vue<span class="sep">·</span>LangGraph / MCP<span class="sep">·</span>PostgreSQL / pgvector<span class="sep">·</span>Redis / Celery<span class="sep">·</span>Docker<span class="sep">·</span>AWS / GCP</p>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <div class="label">How I can help</div>
+    <h2>Where I do my best work</h2>
+    <div class="help">
+      <div><span class="n">1</span>Understand a business workflow and identify a useful, bounded AI intervention.</div>
+      <div><span class="n">2</span>Build agents and integrations that work with the company's existing systems.</div>
+      <div><span class="n">3</span>Own a feature from data model and API to interface, release and handover.</div>
+      <div><span class="n">4</span>Lead implementation while remaining hands-on with the code.</div>
+    </div>
+  <div class="wrap" style="margin-top:64px">
+    <div class="hero-art" style="margin:0"><img src="assets/desk.jpg" alt="Paper-collage illustration of an engineer's desk with a laptop, mug and plant in warm clay and cream tones" style="border-radius:18px"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about">
+      <img src="assets/portrait.jpg" alt="Illustrated portrait of Dinmukhamed Tezekbayev in a warm paper-gradient style">
+      <div>
+        <div class="quote">“If you can imagine it, you can build it.”</div>
+        <div class="quote-by">Dinmukhamed Tezekbayev</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="contact">
+      <div class="label">Contact</div>
+      <h2>Let's talk</h2>
+      <p>Open to Applied AI / Forward Deployed Engineer, Senior Full-Stack and Tech Lead roles, and focused AI implementation engagements.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://calendar.app.google/wjMgKrchcDTo3WaM7">Choose a 30-minute slot</a>
+        <a class="btn btn-outline" href="mailto:din.kanybekuly@gmail.com">Email me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>Dinmukhamed Tezekbayev · Astana, Kazakhstan · UTC+5 · <a href="https://din-tezekbayev.vercel.app/">din-tezekbayev.vercel.app</a></div>
+    <div class="flinks">
+      <a href="https://www.linkedin.com/in/dintezekbayev/">LinkedIn</a>
+      <a href="https://github.com/din-tezekbayev">GitHub</a>
+      <a href="https://x.com/dinTezekbayev">X</a>
+      <a href="mailto:din.kanybekuly@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
