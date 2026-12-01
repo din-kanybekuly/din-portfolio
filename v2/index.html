@@ -44,8 +44,8 @@
   .btn-primary:hover{background:var(--clay-deep);color:#fff}
   .btn-outline{border:1px solid var(--line);color:var(--ink)!important;background:var(--paper)}
   .btn-outline:hover{border-color:#CFCBC0}
-  .hero-art{margin:56px -24px 0;line-height:0}
-  .hero-art img{width:100%;border-radius:18px 18px 0 0;display:block}
+  .hero-art{margin:0 -24px 56px;line-height:0}
+  .hero-art img{width:100%;border-radius:18px;display:block}
 
   section{padding:72px 0 0}
   .label{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--clay)}
@@ -93,6 +93,10 @@
   .player .pplay{width:40px;height:40px;border-radius:50%;border:1px solid var(--clay);background:var(--clay);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .15s}
   .player .pplay:hover{background:var(--clay-deep)}
   .player .pplay svg{fill:#fff;width:15px;height:15px}
+  .player{gap:8px}
+  .player .pmute{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .player .pmute:hover{background:var(--soft)}
+  .player .pmute svg{width:16px;height:16px;fill:var(--ink)}
   .player.waiting .pplay{animation:ppulse 2s infinite}
   @keyframes ppulse{0%,100%{box-shadow:0 0 0 0 rgba(201,100,66,.45)}50%{box-shadow:0 0 0 9px rgba(201,100,66,0)}}
   @media(max-width:640px){.player{right:12px;bottom:12px}}
@@ -126,6 +130,9 @@
 
 <section class="hero">
   <div class="wrap">
+    <div class="hero-art"><img src="assets/hero.jpg" alt="Abstract paper-gradient artwork in warm clay and cream tones"></div>
+  </div>
+  <div class="wrap">
     <div class="kicker">Applied AI &amp; Full-Stack Engineer</div>
     <h1>I turn business workflows into <em>useful software</em>.</h1>
     <p class="tagline">8+ years in software. Production agents, RAG and business integrations, from data model and API to interface, release and handover. Currently Senior Full-Stack Engineer at SFCD / Foam Agency.</p>
@@ -141,9 +148,6 @@
       <a class="btn btn-outline" href="https://www.linkedin.com/in/dintezekbayev/">LinkedIn</a>
       <a class="btn btn-outline" href="https://github.com/din-tezekbayev">GitHub</a>
     </div>
-  </div>
-  <div class="wrap">
-    <div class="hero-art"><img src="assets/hero.jpg" alt="Abstract paper-gradient artwork in warm clay and cream tones"></div>
   </div>
 </section>
 
@@ -345,7 +349,7 @@
       <a href="https://x.com/dinTezekbayev">X</a>
       <a href="mailto:din.kanybekuly@gmail.com">Email</a>
     </div>
-    <div class="attribution">Music: “Wholesome”, “Meditation Impromptu 02” and “Dream Culture” by Kevin MacLeod (<a href="https://incompetech.com">incompetech.com</a>), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</div>
+    <div class="attribution">Music: “Day One (Interstellar Theme)” by Hans Zimmer, streamed from the official WaterTower Music channel on YouTube. All rights belong to their owners; nothing is hosted on this site.</div>
   </div>
 </footer>
 
@@ -354,8 +358,12 @@
     <svg id="icPlay" viewBox="0 0 16 16" style="display:none"><path d="M4 2l9 6-9 6z"/></svg>
     <svg id="icPause" viewBox="0 0 16 16"><path d="M3.5 2h3v12h-3zM9.5 2h3v12h-3z"/></svg>
   </button>
+  <button class="pmute" id="pMute" aria-label="Mute or unmute music">
+    <svg id="icVol" viewBox="0 0 16 16"><path d="M2 6v4h3l4 3.5v-11L5 6zM11 5.2a4 4 0 010 5.6l-1-1a2.4 2.4 0 000-3.6z"/></svg>
+    <svg id="icMute" viewBox="0 0 16 16" style="display:none"><path d="M2 6v4h3l4 3.5v-11L5 6zM10.5 6.5l4 4m0-4l-4 4" stroke="#1F1E1D" stroke-width="1.6" fill="none"/></svg>
+  </button>
 </div>
-<audio id="bgm" preload="auto"></audio>
+<div id="ytwrap" aria-hidden="true" style="position:fixed;left:-9999px;top:0;width:200px;height:200px;overflow:hidden"><div id="ytp"></div></div>
 <script src="assets/vendor/three.min.js"></script>
 <script>
 (function(){
@@ -374,11 +382,15 @@
   scene.add(new THREE.HemisphereLight(0xfff6ea,0xe9d8c4,0.95));
   var key=new THREE.DirectionalLight(0xffffff,0.75); key.position.set(4,5,6); scene.add(key);
   var rim=new THREE.DirectionalLight(0xf3c9b1,0.5); rim.position.set(-5,-2,-3); scene.add(rim);
-  var geo=new THREE.IcosahedronGeometry(1.55,mobile?14:22);
+  var geo=new THREE.TorusKnotGeometry(1.0,0.42,mobile?160:260,mobile?24:36,2,3);
   var base=geo.attributes.position.array.slice();
-  var mat=new THREE.MeshStandardMaterial({color:0xC96442,roughness:0.62,metalness:0.04,transparent:true,opacity:mobile?0.30:0.38});
+  var mat=new THREE.MeshStandardMaterial({color:0xC96442,roughness:0.62,metalness:0.04,transparent:true,opacity:mobile?0.22:0.34});
   var mesh=new THREE.Mesh(geo,mat);
   scene.add(mesh);
+  var wmat=new THREE.MeshBasicMaterial({color:0x8A3F24,wireframe:true,transparent:true,opacity:mobile?0.05:0.07});
+  var wire=new THREE.Mesh(geo,wmat); mesh.add(wire);
+  var ring=new THREE.Group(); scene.add(ring);
+  for(var k=0;k<(mobile?14:28);k++){ var a2=k/(mobile?14:28)*Math.PI*2; var dot=new THREE.Mesh(new THREE.SphereGeometry(0.05+0.05*((k*7)%3),12,12),new THREE.MeshStandardMaterial({color:k%2?0xE8A87C:0xC96442,roughness:0.5,transparent:true,opacity:0.5})); dot.userData.a=a2; dot.userData.r=2.2+((k*5)%4)*0.18; dot.userData.y=Math.sin(a2*3)*0.5; ring.add(dot); }
   var target=0,s=0;
   function readScroll(){
     var max=document.documentElement.scrollHeight-window.innerHeight;
@@ -389,7 +401,7 @@
   window.addEventListener('resize',function(){
     W=window.innerWidth;H=window.innerHeight;mobile=W<700;
     camera.aspect=W/H;camera.updateProjectionMatrix();renderer.setSize(W,H);
-    mat.opacity=mobile?0.30:0.38;
+    mat.opacity=mobile?0.22:0.34;
   });
   var t=0;
   function frame(){
@@ -412,6 +424,8 @@
     mesh.position.y=0.5-s*2.4+Math.sin(t*1.4)*0.07;
     var sc=(mobile?0.75:1)*(0.92+0.45*Math.sin(s*Math.PI*1.6));
     mesh.scale.set(sc,sc,sc);
+    ring.position.copy(mesh.position); ring.rotation.y=t*1.2+s*3; ring.rotation.z=0.45+Math.sin(s*Math.PI)*0.4; ring.scale.set(sc,sc,sc);
+    for(var q=0;q<ring.children.length;q++){ var d2=ring.children[q],aa=d2.userData.a+t*0.9; d2.position.set(Math.cos(aa)*d2.userData.r,d2.userData.y+Math.sin(aa*2+t*3)*0.15,Math.sin(aa)*d2.userData.r); }
     renderer.render(scene,camera);
   }
   var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -423,29 +437,34 @@
 </script>
 <script>
 (function(){
-  var tracks=[
-    {src:'assets/music/track1.mp3',title:'Wholesome — Kevin MacLeod'},
-    {src:'assets/music/track2.mp3',title:'Meditation Impromptu 02 — Kevin MacLeod'},
-    {src:'assets/music/track3.mp3',title:'Dream Culture — Kevin MacLeod'}
-  ];
-  var audio=document.getElementById('bgm'), idx=0, started=false;
+  var VIDEO='vPA6T0la6uI'; // Interstellar Official Soundtrack | Day One (Interstellar Theme), WaterTower Music
   var player=document.getElementById('player'), icPlay=document.getElementById('icPlay'), icPause=document.getElementById('icPause');
-  audio.volume=0.35; audio.loop=false;
-  function load(i){ idx=(i+tracks.length)%tracks.length; audio.src=tracks[idx].src; }
+  var icVol=document.getElementById('icVol'), icMute=document.getElementById('icMute');
+  var yt=null, ready=false, playing=false, muted=false, wantPlay=true;
   function ui(){
-    var playing=!audio.paused && !audio.ended;
-    icPlay.style.display=playing?'none':'block';
-    icPause.style.display=playing?'block':'none';
-    player.classList.toggle('waiting', !playing);
+    icPlay.style.display=playing?'none':'block'; icPause.style.display=playing?'block':'none';
+    icVol.style.display=muted?'none':'block'; icMute.style.display=muted?'block':'none';
+    player.classList.toggle('waiting',!playing);
   }
-  function tryPlay(){ audio.play().then(function(){started=true;}).catch(function(){}).finally(ui); }
-  load(0);
-  document.getElementById('pPlay').addEventListener('click',function(e){ e.stopPropagation(); if(audio.paused){tryPlay();}else{audio.pause();ui();} });
-  audio.addEventListener('ended',function(){ load(idx+1); tryPlay(); });
-  audio.addEventListener('play',ui); audio.addEventListener('pause',ui);
-  // Browsers block autoplay with sound: try immediately, then start on the first interaction anywhere.
-  tryPlay();
-  var kick=function(){ if(!started){ tryPlay(); } };
+  var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api'; document.head.appendChild(tag);
+  window.onYouTubeIframeAPIReady=function(){
+    yt=new YT.Player('ytp',{width:'200',height:'200',videoId:VIDEO,
+      playerVars:{controls:0,disablekb:1,fs:0,loop:1,playlist:VIDEO,playsinline:1,rel:0,modestbranding:1},
+      events:{
+        onReady:function(){ ready=true; yt.setVolume(40); try{yt.playVideo();}catch(e){} },
+        onStateChange:function(e){ playing=(e.data===YT.PlayerState.PLAYING); ui(); }
+      }});
+  };
+  document.getElementById('pPlay').addEventListener('click',function(e){
+    e.stopPropagation(); if(!ready) return;
+    if(playing){ wantPlay=false; yt.pauseVideo(); } else { wantPlay=true; yt.playVideo(); }
+  });
+  document.getElementById('pMute').addEventListener('click',function(e){
+    e.stopPropagation(); if(!ready) return;
+    muted=!muted; if(muted) yt.mute(); else yt.unMute(); ui();
+  });
+  // Autoplay with sound is blocked until a gesture: start on the first interaction anywhere.
+  var kick=function(){ if(ready && wantPlay && !playing){ yt.playVideo(); } };
   window.addEventListener('pointerdown',kick); window.addEventListener('keydown',kick);
   ui();
 })();
