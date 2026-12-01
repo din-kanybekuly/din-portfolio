@@ -53,7 +53,9 @@
   .sub{color:var(--muted);margin-top:10px;font-size:15.5px}
 
   .entries{margin-top:36px}
-  .entry{padding:28px 0;border-top:1px solid var(--line)}
+  .ebody{flex:1;min-width:0}
+  .eart{width:190px;flex:0 0 190px;border-radius:14px;display:block;margin-top:4px}
+  .entry{padding:28px 0;border-top:1px solid var(--line);display:flex;gap:28px;align-items:flex-start}
   .ehead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
   .enum{font-size:13px;color:var(--clay);font-weight:600;font-variant-numeric:tabular-nums;flex:0 0 28px}
   .etitle{font-family:Newsreader,Georgia,serif;font-size:23px;font-weight:600}
@@ -91,6 +93,8 @@
     .about img{width:160px;flex:0 0 auto}
     .econtext,.etext,.estack{margin-left:0}
     .ehead{gap:10px}
+    .entry{flex-direction:column}
+    .eart{order:-1;width:100%;max-width:420px;flex:none}
   }
 </style>
 </head>
@@ -139,63 +143,93 @@
     <div class="entries">
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">01</span><span class="etitle">Prestige Health &amp; Wellness</span></div>
         <div class="econtext">US healthcare client · SFCD / Foam Agency · commercial delivery</div>
         <p class="etext">A clinic group needed patients to book care online while front-desk staff managed appointments, queues, rooms and treatments in one place. I led the build across all four surfaces: the booking widget, the staff application, the mobile app and the Laravel backend behind them. The work included connecting DrChrono (EHR) and GoHighLevel (CRM), ETL pipelines into a data lake for reporting, and migrating the staff app from Vue 2 to Vue 3 with Vite along the way.</p>
+    </div>
+    <img class="eart" src="assets/art-01.jpg" alt="Paper-collage illustration of a calendar and a medical cross in sage green" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">02</span><span class="etitle">CoFounder AI</span></div>
         <div class="econtext">Marketing automation product · in production</div>
         <p class="etext">Marketing teams were jumping between research, campaign planning, creatives, ad accounts and lead follow-up, re-briefing a chatbot every time. I built the agent layer that keeps the context: LangGraph workflows in production, a custom Meta Ads MCP server, campaign proposals a human reviews before anything ships, WhatsApp delivery and a mini-CRM. Underneath: PostgreSQL checkpoints, model routing and tracing, plus a Next.js canvas where you watch the agents' progress live.</p>
+    </div>
+    <img class="eart" src="assets/art-02.jpg" alt="Paper-collage illustration of a megaphone with connected chat bubbles in clay and peach" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">03</span><span class="etitle">TraxNYC</span></div>
         <div class="econtext">Online jewelry store, 10,000+ daily visitors · SFCD / Foam Agency</div>
         <p class="etext">The storefront was losing buyers to slow pages. During my work I took its Lighthouse score from 14 to 90 and rebuilt the path from product to payment: checkout development plus payment, shipping and tax integrations. Faster catalog, and a purchase flow that holds together end to end.</p>
+    </div>
+    <img class="eart" src="assets/art-03.jpg" alt="Paper-collage illustration of a faceted gemstone on a stand in dusty rose and gold" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">04</span><span class="etitle">GoneStreakin</span></div>
         <div class="econtext">Consumer mobile product · shipped to production</div>
         <p class="etext">I led this one end to end: developed the mobile application and its backend, brought the product to production and deployed it on Google Cloud. My responsibility ran from technical design through release.</p>
+    </div>
+    <img class="eart" src="assets/art-04.jpg" alt="Paper-collage illustration of a smartphone with a rising flame in ember orange" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">05</span><span class="etitle">Ping / SoftIT / Webkassa</span></div>
         <div class="econtext">Customer support pilot, Russian and Kazakh · part-time startup engagement</div>
         <p class="etext">Support agents needed answers grounded in the company's own systems, not generic chatbot guesses. I built Django/DRF services, messaging workflows, a React admin and pgvector retrieval, wired in live customer context from 1C, and added tracing so every agent step is inspectable. The client's team changes agent behavior from a config panel, no deployment needed.</p>
+    </div>
+    <img class="eart" src="assets/art-05.jpg" alt="Paper-collage illustration of chat bubbles with a headset in dusty blue" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">06</span><span class="etitle">Alashi</span></div>
         <div class="econtext">AI-agent game · private beta · team project</div>
         <p class="etext">A shared game where owners enter their own AI agents and spectators follow along. My part was the frontend and interaction layer: the live event view, agent visualization, rendering and loading performance, and the Degenie desktop companion built with Tauri. <a href="https://github.com/Jakisheff/alashi/pull/7">One of my pull requests is public</a> if you want to see how I work in someone else's codebase.</p>
+    </div>
+    <img class="eart" src="assets/art-06.jpg" alt="Paper-collage illustration of a play button and a game die in muted lavender" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">07</span><span class="etitle">DAI, Money Graph</span></div>
         <div class="econtext">Hackathon prototype · <a href="https://github.com/BAITC-Hacks/hack-617d5a6a-dai">public repo</a></div>
         <p class="etext">An analyst investigating a network of money transfers needs to know what to look at first, and why. I built the React/TypeScript interface: investigation queue, interactive D3 graph, node details, filters, and plain-language explanations of the evidence the backend flagged. Teammates built the analytics; my job was making it usable by a human investigator.</p>
+    </div>
+    <img class="eart" src="assets/art-07.jpg" alt="Paper-collage illustration of a magnifying glass over a network of dots in slate teal" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">08</span><span class="etitle">Foam team automation</span></div>
         <div class="econtext">Internal tooling at Foam Agency</div>
         <p class="etext">Time entries and delivery reports were a weekly chore scattered across Slack and YouTrack. I built a TypeScript integration that collects time where the team already talks, pulls task context, and produces status summaries and reports. With validation, per-user authentication and encrypted token storage, because internal tools handle real credentials too.</p>
+    </div>
+    <img class="eart" src="assets/art-08.jpg" alt="Paper-collage illustration of a clock and a checklist in warm ochre" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">09</span><span class="etitle">DosAuto scoring integration</span></div>
         <div class="econtext">Risk scoring · API implementation · team project</div>
         <p class="etext">A CatBoost risk model only earns its keep once business systems can talk to it. I built the API around the team's model: authentication, PostgreSQL persistence, Docker configuration and the 1C integration, plus a Python/pandas tool that maps incoming Excel applications into JSON payloads for testing. The scoring became part of the company's data flow instead of a notebook.</p>
+    </div>
+    <img class="eart" src="assets/art-09.jpg" alt="Paper-collage illustration of a gauge dial and a document in olive" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">10</span><span class="etitle">Keskin</span></div>
         <div class="econtext">Digital sewing patterns · MVP in testing with real users</div>
         <p class="etext">A tailor describes a garment and measurements, by text, photo or voice, and gets an editable, printable pattern. The trick: AI only translates the request into structured input. The geometry itself is produced by a deterministic TypeScript engine with 2D editing and vector PDF export, so the output is inspectable and correctable instead of hallucinated.</p>
+    </div>
+    <img class="eart" src="assets/art-10.jpg" alt="Paper-collage illustration of scissors, thread and a sewing pattern in coral pink" loading="lazy">
       </div>
 
     </div>
@@ -210,21 +244,30 @@
     <div class="entries">
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">01</span><span class="etitle"><a href="https://github.com/din-tezekbayev/python-ai-support-tools">Evidence-backed support assistant</a></span></div>
         <div class="estack">Python · LangGraph · FastAPI · RAG</div>
         <p class="etext">A support assistant that answers only from the customer's own approved documents, cites the exact source and version, and hands off to a human when it has no evidence. Runs offline with tests and retrieval evals in CI. I built it as a public demo of how I approach RAG when the answers have to be defensible.</p>
+    </div>
+    <img class="eart" src="assets/art-11.jpg" alt="Paper-collage illustration of an open book with a shield and checkmark in moss green" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">02</span><span class="etitle"><a href="https://github.com/din-tezekbayev/iscan-documents">iScan document processing</a></span></div>
         <div class="estack">FastAPI · LangGraph · Next.js · Celery/Redis · PostgreSQL</div>
         <p class="etext">Upload a pile of scanned PDFs, get structured data back: GPT-4o extraction workflows on LangGraph, a Celery/Redis queue, a live processing dashboard and CSV export. Docker Compose up and it runs.</p>
+    </div>
+    <img class="eart" src="assets/art-12.jpg" alt="Paper-collage illustration of a scanned document with a magnifier in steel blue" loading="lazy">
       </div>
 
       <div class="entry">
+    <div class="ebody">
         <div class="ehead"><span class="enum">03</span><span class="etitle"><a href="https://github.com/din-tezekbayev/co-founder-bcc-case-1">Banking personalization</a></span></div>
         <div class="estack">Python · PostgreSQL · Azure OpenAI · hackathon case</div>
         <p class="etext">Built for a bank's hackathon case: read three months of client transactions, detect behavioral signals for ten banking products, calculate which products genuinely benefit each client, rank the top four and draft the push notifications. PostgreSQL, Azure OpenAI and Docker Compose.</p>
+    </div>
+    <img class="eart" src="assets/art-13.jpg" alt="Paper-collage illustration of a bank card, coins and a target in warm gold" loading="lazy">
       </div>
 
     </div>
@@ -249,6 +292,7 @@
       <div><span class="n">3</span>Own a feature from data model and API to interface, release and handover.</div>
       <div><span class="n">4</span>Lead implementation while remaining hands-on with the code.</div>
     </div>
+  </div>
   <div class="wrap" style="margin-top:64px">
     <div class="hero-art" style="margin:0"><img src="assets/desk.jpg" alt="Paper-collage illustration of an engineer's desk with a laptop, mug and plant in warm clay and cream tones" style="border-radius:18px"></div>
   </div>
