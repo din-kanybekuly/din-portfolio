@@ -31,7 +31,7 @@
   nav a:hover{color:var(--ink);text-decoration:none}
   @media(max-width:640px){header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;row-gap:2px}.wordmark{font-size:17px;white-space:nowrap}nav{width:100%;display:flex;justify-content:flex-end}nav a{margin-left:16px;font-size:13px}}
 
-  .hero{padding:88px 0 0}
+  .hero{padding:60px 0 0}
   .kicker{font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--clay)}
   h1{font-family:Newsreader,Georgia,serif;font-size:clamp(38px,6vw,58px);line-height:1.08;font-weight:500;letter-spacing:-.5px;margin-top:18px}
   h1 em{font-style:italic;color:var(--clay)}
@@ -44,6 +44,7 @@
   .btn-primary:hover{background:var(--clay-deep);color:#fff}
   .btn-outline{border:1px solid var(--line);color:var(--ink)!important;background:var(--paper)}
   .btn-outline:hover{border-color:#CFCBC0}
+  .hero-spacer{height:min(56vh,500px)}
   .hero-art{margin:0 -24px 56px;line-height:0}
   .hero-art img{width:100%;border-radius:18px;display:block}
 
@@ -129,9 +130,7 @@
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <div class="hero-art"><img src="assets/hero.jpg" alt="Abstract paper-gradient artwork in warm clay and cream tones"></div>
-  </div>
+  <div class="hero-spacer" aria-hidden="true"></div>
   <div class="wrap">
     <div class="kicker">Applied AI &amp; Full-Stack Engineer</div>
     <h1>I turn business workflows into <em>useful software</em>.</h1>
@@ -390,6 +389,18 @@
   var wmat=new THREE.MeshBasicMaterial({color:0x8A3F24,wireframe:true,transparent:true,opacity:mobile?0.05:0.07});
   var wire=new THREE.Mesh(geo,wmat); mesh.add(wire);
   var ring=new THREE.Group(); scene.add(ring);
+  var labels=['React','Python','Rust','vLLM','Qwen','Claude','PostgreSQL','Redis','Kubernetes','Docker','LangGraph','Next.js','TypeScript','Laravel'];
+  var sprites=[];
+  function makeLabel(txt,i){
+    var c=document.createElement('canvas'); c.width=320; c.height=96; var g=c.getContext('2d');
+    g.fillStyle='rgba(250,249,245,0.92)'; var r=44; g.beginPath(); g.moveTo(r,6); g.arcTo(314,6,314,90,r); g.arcTo(314,90,6,90,r); g.arcTo(6,90,6,6,r); g.arcTo(6,6,314,6,r); g.fill();
+    g.lineWidth=3; g.strokeStyle=i%2?'#C96442':'#8A3F24'; g.stroke();
+    g.font='600 40px Inter, Helvetica, Arial, sans-serif'; g.fillStyle='#3d2b22'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(txt,160,50);
+    var tex=new THREE.CanvasTexture(c);
+    var m=new THREE.SpriteMaterial({map:tex,transparent:true,opacity:1,depthWrite:false});
+    var sp=new THREE.Sprite(m); var w=0.34+txt.length*0.07; sp.scale.set(w*0.85,w*0.26,1); return sp;
+  }
+  for(var li=0;li<labels.length;li++){ var sp=makeLabel(labels[li],li); var aL=li/labels.length*Math.PI*2; sp.userData.a=aL; sp.userData.r=2.35+(li%3)*0.28; sp.userData.y=Math.sin(aL*2)*0.6; ring.add(sp); sprites.push(sp); }
   for(var k=0;k<(mobile?14:28);k++){ var a2=k/(mobile?14:28)*Math.PI*2; var dot=new THREE.Mesh(new THREE.SphereGeometry(0.05+0.05*((k*7)%3),12,12),new THREE.MeshStandardMaterial({color:k%2?0xE8A87C:0xC96442,roughness:0.5,transparent:true,opacity:0.5})); dot.userData.a=a2; dot.userData.r=2.2+((k*5)%4)*0.18; dot.userData.y=Math.sin(a2*3)*0.5; ring.add(dot); }
   var target=0,s=0;
   function readScroll(){
@@ -424,7 +435,15 @@
     mesh.position.y=0.5-s*2.4+Math.sin(t*1.4)*0.07;
     var sc=(mobile?0.75:1)*(0.92+0.45*Math.sin(s*Math.PI*1.6));
     mesh.scale.set(sc,sc,sc);
-    ring.position.copy(mesh.position); ring.rotation.y=t*1.2+s*3; ring.rotation.z=0.45+Math.sin(s*Math.PI)*0.4; ring.scale.set(sc,sc,sc);
+    var e=Math.min(1,Math.max(0,window.scrollY/(H*0.75))); e=e*e*(3-2*e);
+    var baseO=mobile?0.22:0.34;
+    mat.opacity=0.95+(baseO-0.95)*e; wmat.opacity=0.16+((mobile?0.05:0.07)-0.16)*e;
+    var lo=0.95+(0.38-0.95)*e;
+    mesh.position.x=mesh.position.x*e;
+    mesh.position.y=(mobile?0.85:0.8)*(1-e)+mesh.position.y*e;
+    var sc2=sc*(0.6+0.4*e); mesh.scale.set(sc2,sc2,sc2);
+    for(var z=0;z<sprites.length;z++){ sprites[z].material.opacity=lo; }
+    ring.position.copy(mesh.position); ring.rotation.y=t*1.2+s*3; ring.rotation.z=0.45+Math.sin(s*Math.PI)*0.4; var rs=sc2*(mobile?0.75:1); ring.scale.set(rs,rs,rs);
     for(var q=0;q<ring.children.length;q++){ var d2=ring.children[q],aa=d2.userData.a+t*0.9; d2.position.set(Math.cos(aa)*d2.userData.r,d2.userData.y+Math.sin(aa*2+t*3)*0.15,Math.sin(aa)*d2.userData.r); }
     renderer.render(scene,camera);
   }
